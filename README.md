@@ -11,6 +11,4 @@ Aplicativo desktop feito com Python e Tkinter, usando apenas a biblioteca padrã
 
 ## Como executar
 
-Tenha Python 3 instalado com Tkinter e execute `python main.py` (ou `py main.py` no Windows).
-
-Os arquivos `index.html`, `styles.css` e `calculator.js` mantêm o protótipo web anterior como referência.
+Tenha Python 3 instalado com Tkinter e execute `python main.py`. No Windows, também pode usar `py main.py`.
