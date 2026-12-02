@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  background: #080d17;
+  color: #edf2ff;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  background: radial-gradient(ellipse at 50% 4%, #182747 0, #0c1423 38%, #080d17 75%);
+}
+
+.calculator {
+  width: min(100%, 540px);
+  padding: 28px;
+  border: 1px solid #26344d;
+  border-radius: 26px;
+  background: linear-gradient(155deg, #121d30, #0e1727 68%);
+  box-shadow: 0 28px 90px #0008, inset 0 1px #ffffff0d;
+}
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.eyebrow { margin: 0 0 7px; color: #7f96bc; font-size: 10px; font-weight: 800; letter-spacing: .18em; }
+h1 { margin: 0; font-size: clamp(20px, 4vw, 25px); letter-spacing: -.045em; }
+h1 span { color: #83aaff; }
+.angle-mode { color: #8fa1bd; display: grid; gap: 5px; font-size: 10px; }
+select { color: #dfe9ff; background: #1a2940; border: 1px solid #344763; border-radius: 9px; padding: 7px 9px; font: inherit; font-size: 12px; }
+
+.display {
+  min-height: 112px;
+  margin: 23px 0 17px;
+  padding: 18px 20px;
+  border: 1px solid #263750;
+  border-radius: 17px;
+  background: #09111f;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.expression { max-width: 100%; color: #8295b3; font: 14px/1.5 "DM Mono", monospace; overflow-wrap: anywhere; text-align: right; }
+.result { max-width: 100%; color: #f2f6ff; font: 500 clamp(30px, 8vw, 42px)/1.2 "DM Mono", monospace; overflow-wrap: anywhere; text-align: right; }
+
+.keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+button {
+  min-width: 0;
+  height: 48px;
+  border: 1px solid #2c3a51;
+  border-radius: 12px;
+  background: #1a2639;
+  color: #e8efff;
+  font: 600 16px Manrope, "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: transform .12s, background .12s, border-color .12s;
+}
+button:hover { background: #253651; border-color: #4d6791; }
+button:active { transform: scale(.96); }
+button:focus-visible, select:focus-visible { outline: 2px solid #8bb3ff; outline-offset: 2px; }
+button.function { background: #17243a; color: #9ebcff; font-size: 13px; }
+button.operator { background: #1c3152; color: #a9c8ff; font-size: 20px; }
+button.utility { background: #332a37; color: #ffb5b5; }
+button.sign { color: #d9c7ff; background: #2a2540; }
+button.equals { grid-column: span 4; height: 52px; border: 0; background: linear-gradient(100deg, #4777e6, #7656d8); color: white; font-size: 15px; box-shadow: 0 8px 24px #526dd344; }
+.equals span { margin-left: 7px; opacity: .65; }
+.hint { margin: 16px 0 0; color: #71839f; text-align: center; font-size: 11px; }
+
+@media (max-width: 420px) {
+  .calculator { padding: 19px; border-radius: 21px; }
+  .keys { gap: 7px; }
+  button { height: 44px; border-radius: 10px; }
+  button.function { font-size: 11px; }
+}
